@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Oceanography Data Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Paksa Container Lebar */
+        .dashboard-container {
+            max-width: 1400px !important;
+            width: 95% !important;
+        }
+
+        /* Paksa Grid 3 Kolom */
+        .menu-options {
+            display: grid !important;
+            /* 1fr 1fr 1fr artinya: 3 kolom dengan lebar yang sama persis */
+            grid-template-columns: 1fr 1fr 1fr !important; 
+            gap: 30px !important;
+            justify-content: center !important;
+        }
+
+        /* Reset Kartu agar tidak ada yang aneh-aneh */
+        .menu-card {
+            width: auto !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            flex: none !important;
+        }
+
+        /* Paksa Kartu Terakhir (Tentang Pembuat) agar TIDAK MELEBAR */
+        .menu-card:last-child {
+            grid-column: auto !important; /* Jangan ambil 2 kolom */
+            width: auto !important;      /* Jangan lebar 100% */
+            margin: 0 !important;        /* Jangan ada margin aneh */
+        }
+
+        /* Khusus HP: Balik jadi 1 kolom biar tidak rusak */
+        @media screen and (max-width: 900px) {
+            .menu-options {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container dashboard-container">
+        <div class="login-header">
+            <h2>MENU UTAMA</h2>
+            <p class="subtitle">Silakan pilih metode tampilan peta</p>
+        </div>
+
+        <div class="menu-options">
+            <div class="menu-card" onclick="window.open('https://sukma.nextgis.com/resource/86/display?panel=layers', '_blank')">
+                <h3>🗺️ Peta Interaktif</h3>
+                <p>Akses WebGIS berbasis NextGIS dengan layer interaktif.</p>
+                <button class="btn-login">Buka NextGIS</button>
+            </div>
+
+            <div class="menu-card" onclick="window.location.href='gallery.html'">
+                <h3>🖼️ Layout Peta</h3>
+                <p>Lihat kumpulan layout peta analisis statis (JPG/PNG).</p>
+                <button class="btn-login btn-secondary" style="background-color: #007bff;">Lihat Galeri</button>
+            </div>
+
+            <div class="menu-card" onclick="window.location.href='about.html'">
+                <h3>👥 Tentang Pembuat</h3>
+                <p>Profil tim penyusun WebGIS dan Data Center.</p>
+                <button class="btn-login btn-info" style="background-color: #17a2b8;">Lihat Profil</button>
+            </div>
+        </div>
+
+        <div class="footer-text">
+            <a href="index.html" style="color: #ccc; text-decoration: none;">&larr; Kembali ke Login</a>
+        </div>
+    </div>
+
+</body>
+</html>
